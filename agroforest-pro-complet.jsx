@@ -1,27 +1,3 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌳 AgroForest Pro — Planificateur Intégré</title>
-  <meta name="description" content="Agroforesterie · Permaculture · Agriculture Régénérative · Mycélium" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>" />
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0d1f0d; overflow-x: hidden; }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0d1f0d; }
-    ::-webkit-scrollbar-thumb { background: #2e7d32; border-radius: 3px; }
-    ::selection { background: rgba(76,175,80,0.3); color: #e8f5e9; }
-  </style>
-</head>
-<body>
-  <div id="root"></div>
-  <script type="text/babel">
 // ═══════════════════════════════════════════════════════════════════════════════
 // AGROFOREST PRO — APPLICATION COMPLÈTE
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -39,7 +15,7 @@
 //
 // ═══════════════════════════════════════════════════════════════════════════════
 
-const { useState, useEffect, useRef, useMemo } = React;
+import { useState, useEffect, useRef, useMemo } from "react";
 
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -4072,7 +4048,7 @@ const S = SHARED_STYLES;
 // APPLICATION PRINCIPALE
 // ═══════════════════════════════════════════
 
-function AgroForestApp() {
+export default function AgroForestApp() {
   // ── État ──
   const [step, setStep] = useState(0);
   const [regionKey, setRegionKey] = useState(null);
@@ -4199,6 +4175,9 @@ function AgroForestApp() {
 
   return (
     <div style={S.app}>
+      {/* Polices */}
+      <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
       {/* ── HEADER ── */}
       <header style={S.header}>
         <h1 style={S.title}>🌳 AgroForest Pro — Planificateur Intégré</h1>
@@ -4801,12 +4780,3 @@ function AgroForestApp() {
     </div>
   );
 }
-
-// ═══════════════════════════════════════════
-// MONTAGE REACT
-// ═══════════════════════════════════════════
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(React.createElement(AgroForestApp));
-  </script>
-</body>
-</html>
